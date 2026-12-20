@@ -1,4 +1,4 @@
-# AGENTS.md — Python `uv` Monorepo Starter
+# AGENTS.md  -  Python `uv` Monorepo Starter
 
 > Concise, high-signal agent instructions. Push mechanical rules into tooling; keep only hard invariants and workflow here.
 
@@ -10,7 +10,7 @@
 5. **Unit economics:** Do not increase per-request LLM or compute cost without measuring and calling it out.
 
 ## Hard Bans
-- No `pip install` — use `uv` only (`uv.lock` is source of truth).
+- No `pip install`  -  use `uv` only (`uv.lock` is source of truth).
 - No `# type: ignore` or `# noqa` without an inline reason.
 - No silent `except Exception: pass`.
 - No unreviewed direct pushes to `main` or `develop`.

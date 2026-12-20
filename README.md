@@ -2,7 +2,7 @@
 
 How I engineer software with AI agents without shipping fragile slop.
 
-I'm **Vladyslav Buriachok** (`vladyslawwww`), a Poland-based Product & Forward-Deployed AI Engineer. This repo documents my actual engineering operating system: default stacks, verification gates, agent workflows, and architectural defaults distilled from building production AI automation platforms (Python / Azure) and local-first Apple software (Swift 6).
+I'm **Vladyslav Buriachok** (`vladyslawwww`), a Poland-based Product & Forward-Deployed AI Engineer. This repo documents my real engineering operating system: default stacks, verification trust pyramid, cross-harness agent configs, portable skills, runnable guardrail scripts, and GitOps workflows distilled from production Python/Azure AI platforms and my open-source Swift 6 project ([bio-coach](https://github.com/vladyslawwww/bio-coach)).
 
 ---
 
@@ -10,64 +10,48 @@ I'm **Vladyslav Buriachok** (`vladyslawwww`), a Poland-based Product & Forward-D
 
 **Code generation is no longer the bottleneck. Verification is.**
 
-I run coding agents aggressively—from early chat snippets through Cursor, Aider, Codex, OpenCode, Claude Code, and now multi-harness orchestration with automated jobs. High throughput only stays honest when every rule is pushed out of prose and into deterministic, unbypassable checks.
+I use coding agents aggressively, from early chat snippets through Cursor, Aider, Codex, OpenCode, Claude Code, and now multi-harness orchestration with automated jobs. High throughput only stays honest when every rule is pushed out of prose and into deterministic, unbypassable checks.
 
 ```text
-Layer 3  Prose & Judgment       AGENTS.md, ADRs, skills, fresh-context reviews
-Layer 2  Behavioral Proof       pytest / unit / integration, property & mutation tests, eval suites
-Layer 1  Mechanical Gates       Strict types, arch/import DAGs, lint/format, SBOM/license, unslop
+Layer 3  Prose & Judgment       AGENTS.md, ADRs, portable skills, fresh-context reviews
+Layer 2  Behavioral Proof       unit, property (shrinking), mutation (>=80% kill), vertical integration, evals
+Layer 1  Mechanical Gates       strict types, arch/import DAGs, lint/format, SBOM/SPDX license, unslop, context-budget
 ```
 
-See [stack/trust-pyramid.md](stack/trust-pyramid.md) for the full breakdown.
-
 ---
 
-## Default Stacks & Preferences
+## What Is Inside
 
-### 1. Python & Production Applied AI (Primary)
-- **Runtime & Packaging:** Python 3.12–3.14, `uv` workspaces (strict `apps/` vs `packages/` boundaries, never circular)
-- **Static Gates (Layer 1):** `pyright`, `ruff` (lint + format), `import-linter` (enforced DAG), Trivy vulnerability scan + CycloneDX SBOM, SPDX license gate (MIT / Apache-2.0 / BSD only; no AGPL/SSPL in runtime deps)
-- **Testing & Evals (Layer 2):** `pytest`, feedback-grounded evals (real user/business outcomes over LLM-as-a-judge), raw-output run caching so eval iteration never re-burns model spend
-- **Data & Contracts:** Pydantic v2 strict schemas, OpenAPI contracts treated as unbreakable caller boundaries, REST/webhooks, SQL (PostgreSQL / SQLite / MS SQL)
-- **Cloud & Security:** Azure Durable Functions (Flex Consumption), isolated microVM sandboxes (Azure Container Apps Sandboxes) for model-generated code, 100% Managed Identity (no storage/API keys in app config), Private Endpoints / zero-egress patterns, Bicep IaC, OpenTelemetry / Application Insights
-- **Delivery:** Conventional Commits, semantic-release, merge trains, changed-only fast local checks (`uv run dev check --changed`)
+### Architecture & Operating System (`stack/`)
+- [stack/trust-pyramid.md](stack/trust-pyramid.md) - Lauren Tan-inspired 3-layer inverse trust pyramid pushing constraints down into compiler, lint, arch, and test layers.
+- [stack/python-ai.md](stack/python-ai.md) - Production Python 3.12-3.14 (`uv` monorepo), `pyright`/`ruff`/`import-linter`, permissive-only dependencies (`pypdfium2` with explicit thread locks instead of AGPL PyMuPDF), Azure Durable Functions, microVM sandboxes, and eval/cost discipline.
+- [stack/cross-harness.md](stack/cross-harness.md) - Single canonical `AGENTS.md` + `.agents/skills/` symlinked across Claude Code, Codex, OpenCode, Antigravity, and T3 Code with automated drift prevention and lifecycle hooks.
+- [stack/testing-and-evals.md](stack/testing-and-evals.md) - 5-layer testing discipline (unit, Hypothesis-style seeded property tests, vertical integration, mandatory failing-first regression, >=80% mutation testing) plus feedback-grounded AI evals.
+- [stack/gitops-autonomous.md](stack/gitops-autonomous.md) - Two-track GitOps (`develop` soak -> Release PR to `main`), vertical-slice PRs, zero-trust cross-model adversarial review (`review-slice`), `Agent-Model`/`Agent-Harness` commit trailers, and `<!-- AGENT-HANDOFF -->` issue checkpoints.
+- [stack/agent-workflow.md](stack/agent-workflow.md) - End-to-end RPI loop (`grill-me -> to-spec -> to-issues -> rpi-research -> rpi-plan -> rpi-implement -> review-slice -> course-correct`).
 
-Deep dive: [stack/python-ai.md](stack/python-ai.md)
+### Runnable Guardrail Scripts (`scripts/`)
+- [scripts/unslop-check.sh](scripts/unslop-check.sh) - Deterministic anti-slop linter for docs, comments, PR bodies, and commit messages (blocks AI buzzwords, decorative heading emojis, oversized subjects, and enforces commit trailers).
+- [scripts/context-budget.sh](scripts/context-budget.sh) - Enforces byte-size limits on `AGENTS.md` instruction files so agents stay sharp and avoid context bloat.
 
-### 2. Applied AI Architecture Principles
-1. **Deterministic first, LLM second:** If a workflow repeats, have an agent author and test a deterministic extractor/script once, run it in a zero-egress microVM sandbox (~1 vCPU-s, $0 model cost), and reserve model calls for unknown layouts or edge cases.
-2. **Hard invariants beat confidence scores:** Validate every model output against domain math and deterministic rules (checksums, totals, schemas) before downstream systems ever see it. A wrong silent value costs more than a flagged blank.
-3. **Separate secrets from generated code:** The process holding credentials never executes model-generated code; the sandbox executing generated code holds zero secrets and zero network egress.
-4. **Unit economics as an input, not an afterthought:** Track per-document and per-step token cost from day one. Cache raw runs so dev/eval loops don't burn 80%+ of your budget.
-5. **Shadow audit & circuit breakers:** Sample deterministic fast-paths in the background (e.g., 1-in-50) and trip layout/tool breakers automatically when drift or cost spikes occur.
+### Portable Agent Skills (`skills/`)
+Drop-in `.agents/skills/` library extracted from [bio-coach](https://github.com/vladyslawwww/bio-coach) and generalized for any repo:
+- **Discovery & Scoping:** `grill-me`, `to-spec`, `to-issues`, `council` (cross-lab blind decision ranking for hard architectural calls)
+- **Execution:** `pick-issue`, `rpi-research`, `rpi-plan`, `rpi-implement`, `tdd`, `handoff-issue`
+- **Verification & Learning:** `review-slice` (zero-trust cross-model review), `course-correct`, `harness-feedback`, `record-adr`, `unslop`
 
-### 3. Native Apple Ecosystem (Personal / Local-First)
-- **Stack:** Swift 6 strict concurrency (`-warnings-as-errors`), modular SwiftPM DAG (`Domain -> Analytics / Sync / Persistence / Coach -> Apps`), `xcodegen`, `swiftlint`, `swiftformat`, `lefthook`, seeded property-based + mutation testing.
-- **Live reference:** [vladyslawwww/bio-coach](https://github.com/vladyslawwww/bio-coach)
-
----
-
-## Multi-Harness AI Workflow
-
-My default loop from messy problem to merged production code:
-
-1. **Discovery -> Spec -> Vertical Slices:** Interrogate ambiguity first, write a tight spec, split into small independently verifiable vertical slices with numbered acceptance criteria (`AC-1`, `AC-2`, ...).
-2. **RPI (Research -> Plan -> Implement):** Read real code and constraints before planning; plan before touching files; implement in isolated git worktrees.
-3. **Fresh-Context Review:** Review diffs with a clean context (or cross-provider model) so implementation blind spots don't leak into review.
-4. **Harness Course-Correction:** Every repeated mistake gets encoded at the lowest possible rung of the trust pyramid (lint/type/arch check first, test second, ADR/prose last).
-
-Deep dive: [stack/agent-workflow.md](stack/agent-workflow.md)
-
----
-
-## Reusable Templates
-- [templates/AGENTS.template.md](templates/AGENTS.template.md) — Starter `AGENTS.md` for a verification-first Python `uv` monorepo
-- [templates/adr.template.md](templates/adr.template.md) — Concise ADR template (`Decision / Why / Rejected Options / Open Points`)
+### Reusable Starter Templates (`templates/`)
+- [templates/AGENTS.template.md](templates/AGENTS.template.md) - Starter `AGENTS.md` for a verification-first Python `uv` monorepo
+- [templates/adr.template.md](templates/adr.template.md) - Concise ADR format (`Decision / Why / Rejected Options / Open Points`)
+- [templates/claude-settings.template.json](templates/claude-settings.template.json) - Claude Code `PreToolUse` / `PostToolUse` / `Stop` hook config
+- [templates/opencode.template.json](templates/opencode.template.json) - OpenCode instructions + bash/edit deny guardrails
+- [templates/lefthook.template.yml](templates/lefthook.template.yml) - Deterministic local `pre-commit`, `commit-msg`, and `pre-push` hooks
 
 ---
 
 ## Links
 - Website: [buriachok.com](https://buriachok.com)
 - GitHub: [github.com/vladyslawwww](https://github.com/vladyslawwww)
+- Open-source Swift 6 reference: [github.com/vladyslawwww/bio-coach](https://github.com/vladyslawwww/bio-coach)
 - LinkedIn: [linkedin.com/in/vladyslavburiachok](https://www.linkedin.com/in/vladyslavburiachok/)
 - Contact: `vladyslav@buriachok.com`

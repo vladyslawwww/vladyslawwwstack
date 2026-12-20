@@ -5,7 +5,7 @@
 - **Decision-makers:** [Names / Roles]
 
 ## Context
-[2–4 concrete sentences describing the real technical, operational, security, or cost constraint forcing this decision.]
+[2-4 concrete sentences describing the real technical, operational, security, or cost constraint forcing this decision.]
 
 ## Decision
 [Plain, unambiguous statement of what we are doing.]
@@ -15,7 +15,7 @@
 - [Secondary driver]
 
 ## Rejected Options
-- **[Option A]:** [Exact reason rejected — e.g., latency, egress policy, maintenance cost]
+- **[Option A]:** [Exact reason rejected  -  e.g., latency, egress policy, maintenance cost]
 - **[Option B]:** [Exact reason rejected]
 
 ## Open Points & Risks

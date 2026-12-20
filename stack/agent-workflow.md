@@ -23,7 +23,7 @@ Chat snippets -> Cursor -> Aider -> Codex -> OpenCode -> Claude Code -> **Multi-
 
 ### 4. Course-Correct Into the Harness
 When an agent (or human) makes a repeatable mistake:
-1. Diagnose the root cause—don't just patch the symptom.
+1. Diagnose the root cause - don't just patch the symptom.
 2. Encode a permanent guardrail at the **lowest possible layer** (compiler/type/lint/arch check -> automated test -> ADR/prose only if mechanical enforcement is impossible).
 3. Keep `AGENTS.md` short, crisp, and high-signal so agents don't drown in stale prose.
 

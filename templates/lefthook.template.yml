@@ -1,0 +1,38 @@
+# Deterministic local git hooks via Lefthook.
+# Push verification out of model memory and into pre-commit / commit-msg / pre-push.
+
+pre-commit:
+  parallel: false
+  commands:
+    unslop:
+      run: ./scripts/unslop-check.sh --repo
+    context-budget:
+      run: ./scripts/context-budget.sh
+    format-check:
+      glob: "*.py"
+      run: uv run ruff format --check {staged_files}
+    lint:
+      glob: "*.py"
+      run: uv run ruff check {staged_files}
+    typecheck:
+      glob: "*.py"
+      run: uv run pyright
+    arch-check:
+      run: uv run lint-imports
+
+commit-msg:
+  commands:
+    conventional-commit:
+      run: |
+        msg=$(head -n 1 {1})
+        if ! echo "$msg" | grep -qE '^(feat|fix|chore|docs|refactor|test|ci|perf|build)(\([a-z0-9_-]+\))?: .+'; then
+          echo "ERROR: Commit message must follow Conventional Commits, e.g. 'feat(docs): lock pypdfium2 access'"
+          exit 1
+        fi
+    unslop-commit-msg:
+      run: ./scripts/unslop-check.sh --commit-msg {1}
+
+pre-push:
+  commands:
+    tests:
+      run: uv run pytest
