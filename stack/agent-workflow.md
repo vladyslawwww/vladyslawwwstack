@@ -3,7 +3,7 @@
 How I structure work across coding agents so high velocity compounds quality instead of tech debt.
 
 ## Tooling Evolution
-Chat snippets -> Cursor -> Aider -> Codex -> OpenCode -> Claude Code -> **Multi-harness orchestration** (T3 Code + cross-provider delegation, isolated worktrees, automated verification jobs).
+Chat snippets -> Cursor -> Aider -> Codex -> OpenCode -> Claude Code -> **T3 Code** (my primary daily harness for multi-model orchestration, isolated worktrees, cross-provider reviews, and automated AI jobs).
 
 ## The Execution Loop
 

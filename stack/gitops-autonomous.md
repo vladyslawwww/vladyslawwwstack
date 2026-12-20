@@ -1,6 +1,12 @@
-# Autonomous GitOps & Multi-Agent Delivery
+# Autonomous GitOps & Software Factory Experiment
 
-Workflow distilled from [bio-coach](https://github.com/vladyslawwww/bio-coach) for coordinating multiple coding agents (across different model families) cleanly via GitHub Issues and PRs.
+Workflow distilled from [bio-coach](https://github.com/vladyslawwww/bio-coach) for coordinating multiple coding agents (across different model families) via GitHub Issues and PRs.
+
+## Context: Why Bio-Coach Is Intentionally Over-Engineered
+
+**Bio-Coach is an extreme software-factory experiment, not a claim that every repo needs 15 CI gates.** I build the entire app from my phone (orchestrating agents through T3 Code and CLI harnesses) and **never manually read or review the code myself**.
+
+When zero human eyes read diffs, prose rules fail fast. That constraint forced me to push every guardrail as far down the Trust Pyramid as possible: strict Swift 6 concurrency, mechanical architecture DAG checks, seeded property + >=80% mutation testing, byte-level `AGENTS.md` context budgets, automated unslop checks, and zero-trust cross-model adversarial PR reviews. In normal day-job production repos (where humans do read diffs and collaborate), I dial the ceremony down and keep only the high-ROI gates.
 
 ## Two-Track Branching Model
 

@@ -10,7 +10,7 @@ I'm **Vladyslav Buriachok** (`vladyslawwww`), a Poland-based Product & Forward-D
 
 **Code generation is no longer the bottleneck. Verification is.**
 
-I use coding agents aggressively, from early chat snippets through Cursor, Aider, Codex, OpenCode, Claude Code, and now multi-harness orchestration with automated jobs. High throughput only stays honest when every rule is pushed out of prose and into deterministic, unbypassable checks.
+I use coding agents aggressively, from early chat snippets through Cursor, Aider, Codex, OpenCode, Claude Code, and now **T3 Code** (my favorite daily workspace for multi-harness orchestration and automated jobs). High throughput only stays honest when every rule is pushed out of prose and into deterministic, unbypassable checks.
 
 ```text
 Layer 3  Prose & Judgment       AGENTS.md, ADRs, portable skills, fresh-context reviews
@@ -27,7 +27,7 @@ Layer 1  Mechanical Gates       strict types, arch/import DAGs, lint/format, SBO
 - [stack/python-ai.md](stack/python-ai.md) - Production Python 3.12-3.14 (`uv` monorepo), `pyright`/`ruff`/`import-linter`, permissive-only dependencies (`pypdfium2` with explicit thread locks instead of AGPL PyMuPDF), Azure Durable Functions, microVM sandboxes, and eval/cost discipline.
 - [stack/cross-harness.md](stack/cross-harness.md) - Single canonical `AGENTS.md` + `.agents/skills/` symlinked across Claude Code, Codex, OpenCode, Antigravity, and T3 Code with automated drift prevention and lifecycle hooks.
 - [stack/testing-and-evals.md](stack/testing-and-evals.md) - 5-layer testing discipline (unit, Hypothesis-style seeded property tests, vertical integration, mandatory failing-first regression, >=80% mutation testing) plus feedback-grounded AI evals.
-- [stack/gitops-autonomous.md](stack/gitops-autonomous.md) - Two-track GitOps (`develop` soak -> Release PR to `main`), vertical-slice PRs, zero-trust cross-model adversarial review (`review-slice`), `Agent-Model`/`Agent-Harness` commit trailers, and `<!-- AGENT-HANDOFF -->` issue checkpoints.
+- [stack/gitops-autonomous.md](stack/gitops-autonomous.md) - Two-track GitOps (`develop` soak -> Release PR to `main`), vertical-slice PRs, zero-trust cross-model adversarial review (`review-slice`), `Agent-Model`/`Agent-Harness` commit trailers, `<!-- AGENT-HANDOFF -->` issue checkpoints, and the phone-built **software factory** experiment behind [bio-coach](https://github.com/vladyslawwww/bio-coach).
 - [stack/agent-workflow.md](stack/agent-workflow.md) - End-to-end RPI loop (`grill-me -> to-spec -> to-issues -> rpi-research -> rpi-plan -> rpi-implement -> review-slice -> course-correct`).
 
 ### Runnable Guardrail Scripts (`scripts/`)
